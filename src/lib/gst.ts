@@ -1,10 +1,40 @@
 export const INDIAN_STATES = [
-  "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat",
-  "Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh",
-  "Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan",
-  "Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
-  "Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu",
-  "Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+  "Andaman and Nicobar Islands",
+  "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi",
+  "Jammu and Kashmir",
+  "Ladakh",
+  "Lakshadweep",
+  "Puducherry",
 ];
 
 export type LineItem = {
@@ -24,13 +54,20 @@ export function computeInvoiceTotals(items: LineItem[], discount: number, sameSt
   const subtotal = items.reduce((s, it) => s + computeLineAmount(it), 0);
   const disc = Math.min(discount || 0, subtotal);
   const taxable = subtotal - disc;
-  let cgst = 0, sgst = 0, igst = 0;
+  let cgst = 0,
+    sgst = 0,
+    igst = 0;
   for (const it of items) {
     const amt = computeLineAmount(it);
     const share = subtotal > 0 ? amt / subtotal : 0;
     const lineTaxable = taxable * share;
     const tax = (lineTaxable * it.gst_rate) / 100;
-    if (sameState) { cgst += tax / 2; sgst += tax / 2; } else { igst += tax; }
+    if (sameState) {
+      cgst += tax / 2;
+      sgst += tax / 2;
+    } else {
+      igst += tax;
+    }
   }
   const round = (n: number) => +n.toFixed(2);
   const total = round(taxable + cgst + sgst + igst);
@@ -46,16 +83,37 @@ export function computeInvoiceTotals(items: LineItem[], discount: number, sameSt
 }
 
 // Indian rupee amount in words
-const ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
-  "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
-const tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+const ones = [
+  "",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+  "Thirteen",
+  "Fourteen",
+  "Fifteen",
+  "Sixteen",
+  "Seventeen",
+  "Eighteen",
+  "Nineteen",
+];
+const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
 
 function twoDigit(n: number): string {
   if (n < 20) return ones[n];
-  return tens[Math.floor(n/10)] + (n%10 ? " " + ones[n%10] : "");
+  return tens[Math.floor(n / 10)] + (n % 10 ? " " + ones[n % 10] : "");
 }
 function threeDigit(n: number): string {
-  const h = Math.floor(n/100), r = n%100;
+  const h = Math.floor(n / 100),
+    r = n % 100;
   return (h ? ones[h] + " Hundred" + (r ? " " : "") : "") + (r ? twoDigit(r) : "");
 }
 export function amountInWords(num: number): string {
