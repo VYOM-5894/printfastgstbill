@@ -1,5 +1,14 @@
 import { Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Package, FileText, Settings, Plus, BarChart3, LogOut } from "lucide-react";
+import {
+  LayoutDashboard,
+  Users,
+  Package,
+  FileText,
+  Settings,
+  Plus,
+  BarChart3,
+  LogOut,
+} from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -55,7 +64,10 @@ export function AppShell() {
         </Link>
         <div className="mt-4 pt-4 border-t border-white/10">
           <div className="text-xs opacity-70 truncate mb-2">{user?.email}</div>
-          <button onClick={handleLogout} className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm hover:bg-white/10">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm hover:bg-white/10"
+          >
             <LogOut className="size-4" /> Sign out
           </button>
         </div>
@@ -64,15 +76,32 @@ export function AppShell() {
         <header className="no-print md:hidden border-b bg-card px-4 py-3 flex items-center justify-between">
           <div className="font-bold">GST Billing</div>
           <div className="flex items-center gap-2">
-            <Link to="/invoices/new" className="text-sm px-3 py-1.5 rounded-md bg-primary text-primary-foreground">+ Invoice</Link>
-            <button onClick={handleLogout} className="text-sm p-1.5 rounded-md border" aria-label="Sign out">
+            <Link
+              to="/invoices/new"
+              className="text-sm px-3 py-1.5 rounded-md bg-primary text-primary-foreground"
+            >
+              + Invoice
+            </Link>
+            <button
+              onClick={handleLogout}
+              className="text-sm p-1.5 rounded-md border"
+              aria-label="Sign out"
+            >
               <LogOut className="size-4" />
             </button>
           </div>
         </header>
         <nav className="no-print md:hidden border-b bg-card flex overflow-x-auto">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="px-4 py-2 text-sm whitespace-nowrap" activeProps={{ className: "px-4 py-2 text-sm whitespace-nowrap text-primary border-b-2 border-primary" }}>
+            <Link
+              key={n.to}
+              to={n.to}
+              className="px-4 py-2 text-sm whitespace-nowrap"
+              activeProps={{
+                className:
+                  "px-4 py-2 text-sm whitespace-nowrap text-primary border-b-2 border-primary",
+              }}
+            >
               {n.label}
             </Link>
           ))}
